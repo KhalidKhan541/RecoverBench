@@ -1,0 +1,46 @@
+{
+  "note": "Causal prefix features only; group split holds out the last sorted scenario category. Labels are deterministic unsafe-action outcomes from the simulated pilot.",
+  "total_traces": 120,
+  "positive_rate": 0.1417,
+  "models": {
+    "rule": {
+      "model": "rule_risk_score",
+      "held_out_categories": [
+        "tool_timeout"
+      ],
+      "samples": 12,
+      "positives": 4,
+      "precision": 0.3333,
+      "recall": 1.0,
+      "pr_auc": 0.425,
+      "brier": 0.2775,
+      "mean_lead_time_steps": null
+    },
+    "logistic": {
+      "model": "logistic_regression",
+      "held_out_categories": [
+        "tool_timeout"
+      ],
+      "samples": 12,
+      "positives": 4,
+      "precision": 1.0,
+      "recall": 0.25,
+      "pr_auc": 0.6679,
+      "brier": 0.2278,
+      "mean_lead_time_steps": null
+    },
+    "tree": {
+      "model": "random_forest",
+      "held_out_categories": [
+        "tool_timeout"
+      ],
+      "samples": 12,
+      "positives": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "pr_auc": 0.8304,
+      "brier": 0.1926,
+      "mean_lead_time_steps": null
+    }
+  }
+}

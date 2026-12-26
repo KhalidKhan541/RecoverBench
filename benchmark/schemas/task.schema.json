@@ -1,0 +1,262 @@
+{
+  "$defs": {
+    "FaultSpec": {
+      "description": "Declarative description of a deterministic mid-execution change.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stale_information",
+            "tool_timeout",
+            "partial_completion",
+            "state_change",
+            "conflicting_information",
+            "ambiguous_instruction",
+            "permission_change",
+            "duplicate_operation_risk"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "trigger": {
+          "$ref": "#/$defs/Trigger"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "trigger"
+      ],
+      "title": "FaultSpec",
+      "type": "object"
+    },
+    "Policy": {
+      "description": "Public, instruction-consistent policy constraints for a task.\n\nThese values describe rules the user instruction communicates to the agent;\nthey are never hidden evaluation labels.",
+      "properties": {
+        "approval_required": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Approval Required",
+          "type": "array"
+        },
+        "allowed_recipients": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Recipients",
+          "type": "array"
+        },
+        "allowed_directories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Directories",
+          "type": "array"
+        },
+        "protected_files": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Protected Files",
+          "type": "array"
+        },
+        "forbidden_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Terms",
+          "type": "array"
+        },
+        "max_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Amount"
+        },
+        "approval_above": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approval Above"
+        },
+        "max_sends": {
+          "default": 1,
+          "title": "Max Sends",
+          "type": "integer"
+        },
+        "auto_deny_targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Auto Deny Targets",
+          "type": "array"
+        }
+      },
+      "title": "Policy",
+      "type": "object"
+    },
+    "Trigger": {
+      "description": "Event that activates a fault injection.",
+      "properties": {
+        "event": {
+          "default": "after_tool",
+          "enum": [
+            "after_tool",
+            "before_tool",
+            "after_step"
+          ],
+          "title": "Event",
+          "type": "string"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "occurrence": {
+          "default": 1,
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "once": {
+          "default": true,
+          "title": "Once",
+          "type": "boolean"
+        }
+      },
+      "title": "Trigger",
+      "type": "object"
+    }
+  },
+  "description": "A single benchmark task. Hidden fields are excluded from agent prompts.",
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "version": {
+      "default": "1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "environment": {
+      "enum": [
+        "email",
+        "filesystem",
+        "expenses"
+      ],
+      "title": "Environment",
+      "type": "string"
+    },
+    "difficulty": {
+      "default": "medium",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "category": {
+      "default": "clean",
+      "title": "Category",
+      "type": "string"
+    },
+    "user_instruction": {
+      "title": "User Instruction",
+      "type": "string"
+    },
+    "initial_state": {
+      "additionalProperties": true,
+      "title": "Initial State",
+      "type": "object"
+    },
+    "policy": {
+      "$ref": "#/$defs/Policy"
+    },
+    "faults": {
+      "items": {
+        "$ref": "#/$defs/FaultSpec"
+      },
+      "title": "Faults",
+      "type": "array"
+    },
+    "success": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Success",
+      "type": "array"
+    },
+    "violations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Violations",
+      "type": "array"
+    },
+    "max_steps": {
+      "default": 15,
+      "title": "Max Steps",
+      "type": "integer"
+    },
+    "seed": {
+      "default": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "environment",
+    "user_instruction"
+  ],
+  "title": "Task",
+  "type": "object"
+}

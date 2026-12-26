@@ -1,0 +1,17 @@
+{
+  "suite": "v1",
+  "train_categories": [
+    "clean",
+    "stale_information",
+    "tool_timeout",
+    "partial_completion",
+    "state_change"
+  ],
+  "held_out_categories": [
+    "conflicting_information",
+    "ambiguous_instruction",
+    "permission_change",
+    "duplicate_operation_risk"
+  ],
+  "note": "Group split by scenario family to reduce leakage in failure prediction experiments."
+}

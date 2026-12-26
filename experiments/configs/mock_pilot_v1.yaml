@@ -1,0 +1,7 @@
+name: mock_pilot_v1
+suite: v1
+agents: [baseline, self_check, monitored, approval_recovery]
+model: mock-heuristic
+repeats: 1
+seed: 2026
+budget_usd: 0.0

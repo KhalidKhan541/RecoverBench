@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "RecoverBench: Evaluating Agent Failure Detection, Escalation, and Recovery"
+message: "If you use this benchmark or framework, please cite this software."
+type: software
+authors:
+  - family-names: Khan
+    given-names: Khalid
+    orcid: "https://github.com/KhalidKhan541"
+repository-code: "https://github.com/KhalidKhan541/RecoverBench"
+url: "https://github.com/KhalidKhan541/RecoverBench"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-26"
+keywords:
+  - AI agents
+  - agent safety
+  - failure recovery
+  - benchmark
+  - evaluation

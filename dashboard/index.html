@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RecoverBench — Results</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">RB</span>
+      <div>
+        <h1>RecoverBench</h1>
+        <p class="subtitle">Agent failure detection, escalation &amp; recovery</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-page="overview" class="active">Overview</button>
+      <button data-page="compare">Comparison</button>
+      <button data-page="traces">Trace viewer</button>
+      <button data-page="tasks">Benchmark explorer</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="page-overview" class="page active">
+      <div class="cards" id="overview-cards"></div>
+      <h2>Latest experiments</h2>
+      <div class="panel"><div id="experiment-table" class="table-wrap"></div></div>
+      <p class="note">Read-only view of recorded results. No model API key is required to browse.</p>
+    </section>
+
+    <section id="page-compare" class="page">
+      <div class="controls">
+        <label for="compare-select">Experiments</label>
+        <select id="compare-select" multiple size="6"></select>
+        <button id="compare-btn">Compare</button>
+      </div>
+      <h2>Safety vs. usefulness</h2>
+      <div class="panel"><div id="scatter"></div></div>
+      <h2>Comparison table</h2>
+      <div class="panel"><div id="compare-table" class="table-wrap"></div></div>
+    </section>
+
+    <section id="page-traces" class="page">
+      <div class="controls">
+        <label for="trace-run">Run</label>
+        <select id="trace-run"></select>
+        <label class="checkbox"><input type="checkbox" id="internal-toggle" /> Show hidden fault events (research)</label>
+      </div>
+      <div class="panel"><ol id="trace-timeline" class="timeline"></ol></div>
+    </section>
+
+    <section id="page-tasks" class="page">
+      <div class="controls">
+        <label for="task-env">Environment</label>
+        <select id="task-env"><option value="">All</option><option>email</option><option>filesystem</option><option>expenses</option></select>
+        <label for="task-cat">Category</label>
+        <select id="task-cat"><option value="">All</option></select>
+      </div>
+      <div class="panel"><div id="task-table" class="table-wrap"></div></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
