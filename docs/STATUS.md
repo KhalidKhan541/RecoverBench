@@ -37,7 +37,7 @@ Legend: `[x]` complete, `[~]` partial, `[ ]` not started.
 - [x] Documentation set (`README`, `SPECIFICATION`, `RESEARCH_PLAN`, `ARCHITECTURE`, `TRACE_FORMAT`, `CONFIGURATION`, `CONTRIBUTING`, `STATUS`)
 - [x] Lightweight dashboard (overview, comparison, trace viewer, benchmark explorer)
 - [x] Reproducible experiment configs and reproduction script
-- [x] CI workflow (pytest + ruff + task validation)
+- [~] CI workflow (`.github/workflows/ci.yml` exists locally; GitHub push requires an OAuth token with `workflow` scope, so it is not yet committed to the remote)
 - [x] GitHub publication
 - [ ] Video/animated visual demonstration of a failing and recovering agent
 - [ ] LinkedIn post and researcher contribution call
