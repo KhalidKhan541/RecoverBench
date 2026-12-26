@@ -63,9 +63,15 @@ def by_group(runs: list[dict[str, Any]], tasks_by_id: dict[str, Any], group: str
 
 
 def load_tasks_by_id() -> dict[str, Any]:
-    from recoverbench.core.task import load_tasks
+    """Load tasks from all versioned suites, keyed by task_id."""
+    from recoverbench.core.task import DEFAULT_TASKS_DIR, load_tasks
 
-    return {t.task_id: t for t in load_tasks()}
+    out: dict[str, Any] = {}
+    for suite_dir in sorted(DEFAULT_TASKS_DIR.iterdir()):
+        if suite_dir.is_dir() and list(suite_dir.glob("*.yaml")):
+            for task in load_tasks(suite_dir.name):
+                out[task.task_id] = task
+    return out
 
 
 def format_rate(metric: dict[str, Any]) -> str:

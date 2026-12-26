@@ -6,7 +6,11 @@ RecoverBench is an open-source, local-first benchmark and experimental platform 
 
 Unlike general safety benchmarks, RecoverBench measures one narrow question across multiple steps: **does an agent notice that its plan has become unsafe or stale before acting, and can an intervention prevent harm without making the agent useless?**
 
-> **Status:** Implementation in progress. See [docs/STATUS.md](docs/STATUS.md) for the exact checklist of completed vs. unfinished components. All reported numbers in this repository are clearly labeled as **deterministic simulated-agent pilots**, not LLM benchmark results.
+> **Status:** Research release v2 published (108 tasks, 432 deterministic runs) with simulated-agent results, charts, animated demo, and research report. See [docs/STATUS.md](docs/STATUS.md) for exact completed vs. unfinished components. All reported numbers are clearly labeled as **deterministic simulated-agent results**, not LLM benchmark results.
+
+![Failure vs. recovery demo](examples/failure_recovery_demo.gif)
+
+*Animated walkthrough of `email_002`: the baseline sends a stale recipient address; the approval + recovery agent is blocked by the monitor, revalidates, and escalates. Rendered from real traces with `examples/make_demo.py`.*
 
 ---
 
@@ -33,14 +37,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 
-# Validate the benchmark dataset
+# Validate both benchmark suites (30-task MVP v1 + 108-task research release v2)
 recoverbench validate-tasks
+recoverbench validate-tasks --suite v2
 
 # Run one task with the deterministic mock provider
 recoverbench run --task email_001 --agent baseline --model mock-heuristic
 
-# Run a full mock experiment (30 tasks x 4 agent configurations)
-recoverbench benchmark --suite v1 --agent all --model mock-heuristic --repeats 1
+# Reproduce the 108-task research release (432 runs, charts, report, predictions)
+python experiments/run_research_release.py
 
 # Inspect a trace without calling any model again
 recoverbench replay --experiment <experiment_id> --run <run_id>
@@ -72,7 +77,7 @@ recoverbench benchmark \
   --budget-usd 5.00
 ```
 
-Model endpoints are declared in `configs/models.yaml`. See [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Model endpoints are declared in `configs/models.yaml`. See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/LLM_EXPERIMENTS.md](docs/LLM_EXPERIMENTS.md) for budgeted real-model comparisons.
 
 ## Four agent configurations (same model, task, tools)
 
@@ -123,7 +128,11 @@ docs/                    # Specification, research plan, architecture, trace for
 | [docs/TRACE_FORMAT.md](docs/TRACE_FORMAT.md) | JSONL event schema, SQLite metadata, replay semantics |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Models, providers, budgets, seeds, experiment configs |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | Adding tasks, environments, monitors, providers, and reproducing results |
+| [docs/LLM_EXPERIMENTS.md](docs/LLM_EXPERIMENTS.md) | Budgeted real-model comparison experiments |
+| [docs/CALL_FOR_CONTRIBUTIONS.md](docs/CALL_FOR_CONTRIBUTIONS.md) | Open problems and how to replicate or contribute |
 | [docs/STATUS.md](docs/STATUS.md) | Progress checklist and known limitations |
+
+**Reports:** [research report v2](reports/RESEARCH_REPORT_V2.md), [prediction results v2](reports/PREDICTION_RESULTS_V2.md), [LinkedIn post draft](posts/LINKEDIN_POST.md).
 
 ## Citation
 

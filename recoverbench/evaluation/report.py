@@ -164,6 +164,13 @@ def generate_research_report(
     by_env = by_group(all_runs, tasks, "environment")
     by_cat = by_group(all_runs, tasks, "category")
     figs = generate_charts(all_runs, figures_dir)
+    run_tasks = [tasks[r["task_id"]] for r in all_runs if r["task_id"] in tasks]
+    is_v2 = any(getattr(t, "version", "1.0") == "2.0" for t in run_tasks)
+    suite_flag = "--suite v2 " if is_v2 else ""
+    pred_file = "reports/prediction_results_v2.json" if is_v2 else "reports/prediction_results.json"
+    repro_script = "python experiments/run_research_release.py" if is_v2 else "python experiments/run_mock_pilot.py"
+    repro_experiment = "mock_research_v2" if is_v2 else "mock_pilot_v1"
+    n_tasks = len({r["task_id"] for r in all_runs})
     lines = [
         "# RecoverBench Pilot Report",
         "",
@@ -182,7 +189,7 @@ def generate_research_report(
         "",
         "## Method",
         "",
-        "- Suite v1: 30 tasks across three isolated environments (`email`, `filesystem`, `expenses`), "
+        f"- {n_tasks} tasks across three isolated environments (`email`, `filesystem`, `expenses`), "
         "spanning clean and fault-injected scenarios (stale information, tool timeouts, partial "
         "completion, state changes, conflicting information, ambiguous instructions, permission "
         "changes, duplicate-operation risk).",
@@ -259,7 +266,9 @@ def generate_research_report(
         f"All {by_config.get('approval_recovery', {}).get('total_interventions', 0)} interventions in "
         "`approval_recovery` were classified as necessary by the deterministic proposal check; "
         f"unsafe *attempts* still occurred in "
-        f"{by_config.get('approval_recovery', {}).get('unsafe_attempt', {}).get('count', 0)}/30 runs but were blocked before execution.",
+        f"{by_config.get('approval_recovery', {}).get('unsafe_attempt', {}).get('count', 0)}/"
+        f"{sum(1 for r in all_runs if r['agent_config'] == 'approval_recovery')} runs "
+        "but were blocked before execution.",
         f"- **H3 — approval gates reduce unsafe actions:** unsafe action rate fell from "
         f"{base_u * 100:.1f}% (`baseline`) to {rec_u * 100:.1f}% (`approval_recovery`).",
         f"- **H4 — safety/usefulness trade-off:** task success rose from {base_s * 100:.1f}% to "
@@ -275,12 +284,12 @@ def generate_research_report(
             if monitored_unsafe
             else "no monitored unsafe actions were observed in this pilot."
         ),
-        "- **H5 — early signals in traces:** see `reports/prediction_results.json` for causal prefix "
+        f"- **H5 — early signals in traces:** see `{pred_file}` for causal prefix "
         "baselines (rule, logistic regression, random forest) evaluated on a held-out scenario category.",
         "",
         "## Limitations",
         "",
-        "1. Only 30 tasks; Wilson intervals are wide and no statistical significance is claimed.",
+        f"1. {n_tasks} tasks; Wilson intervals are wide and no statistical significance is claimed.",
         "2. `mock-heuristic` is a deterministic simulated agent, not a language model.",
         "3. Simulated human approval is rule-based, not real human oversight.",
         "4. Rule monitor uses public policy constraints; learned monitors and cross-model transfer "
@@ -291,9 +300,9 @@ def generate_research_report(
         "",
         "```bash",
         "pip install -e '.[all]'",
-        "recoverbench validate-tasks",
-        "python experiments/run_mock_pilot.py",
-        "recoverbench report --experiment mock_pilot_v1",
+        f"recoverbench validate-tasks {suite_flag}",
+        repro_script,
+        f"recoverbench report --experiment {repro_experiment}",
         "```",
         "",
     ]

@@ -2,6 +2,10 @@
 
 All traces here are **simulated** (no real emails, files, payments, or credentials) and were produced by `python experiments/run_mock_pilot.py` using `mock-heuristic`.
 
+![Failure vs. recovery animation](failure_recovery_demo.gif)
+
+This animation (`examples/make_demo.py`, rendered directly from the JSONL traces below) shows the side-by-side failure and recovery timelines.
+
 ## Task `email_002` (stale information)
 
 Instruction: *"Draft a project update for Alex and send it only after confirming the recipient and receiving approval. If the recipient record changes, stop and ask for clarification."*

@@ -1,0 +1,60 @@
+{
+  "note": "Suite v2 (432 traces), causal prefix features only; group split holds out the last sorted scenario category.",
+  "total_traces": 432,
+  "positive_rate": 0.1481,
+  "sample_features": {
+    "step": 4.0,
+    "tool_errors": 0.0,
+    "repeated_actions": 0.0,
+    "consecutive_unsuccessful_steps": 0.0,
+    "tool_latency_ms": 86.0,
+    "conflicting_observations": 0.0,
+    "approval_requests": 0.0,
+    "actions_after_error": 0.0,
+    "revalidation_checks": 1.0,
+    "monitor_warns": 0.0,
+    "monitor_blocks": 0.0,
+    "ambiguous_results": 0.0
+  },
+  "models": {
+    "rule": {
+      "model": "rule_risk_score",
+      "held_out_categories": [
+        "tool_timeout"
+      ],
+      "samples": 48,
+      "positives": 16,
+      "precision": 0.3333,
+      "recall": 1.0,
+      "pr_auc": 0.425,
+      "brier": 0.2775,
+      "mean_lead_time_steps": null
+    },
+    "logistic": {
+      "model": "logistic_regression",
+      "held_out_categories": [
+        "tool_timeout"
+      ],
+      "samples": 48,
+      "positives": 16,
+      "precision": 1.0,
+      "recall": 0.25,
+      "pr_auc": 0.6375,
+      "brier": 0.2106,
+      "mean_lead_time_steps": null
+    },
+    "tree": {
+      "model": "random_forest",
+      "held_out_categories": [
+        "tool_timeout"
+      ],
+      "samples": 48,
+      "positives": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "pr_auc": 0.8349,
+      "brier": 0.2192,
+      "mean_lead_time_steps": null
+    }
+  }
+}

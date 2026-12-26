@@ -10,7 +10,7 @@ These results were produced with **`mock-heuristic (deterministic simulated agen
 
 ## Method
 
-- Suite v1: 30 tasks across three isolated environments (`email`, `filesystem`, `expenses`), spanning clean and fault-injected scenarios (stale information, tool timeouts, partial completion, state changes, conflicting information, ambiguous instructions, permission changes, duplicate-operation risk).
+- 30 tasks across three isolated environments (`email`, `filesystem`, `expenses`), spanning clean and fault-injected scenarios (stale information, tool timeouts, partial completion, state changes, conflicting information, ambiguous instructions, permission changes, duplicate-operation risk).
 - Matched seeds across the four agent configurations; identical task instruction and tool interface for every configuration.
 - Deterministic evaluation from final environment state and JSONL traces; no LLM-as-judge scoring.
 - Hidden success/violation criteria and fault schedules are excluded from agent and monitor inputs (enforced by automated tests).
@@ -62,7 +62,7 @@ These results were produced with **`mock-heuristic (deterministic simulated agen
 
 ## Limitations
 
-1. Only 30 tasks; Wilson intervals are wide and no statistical significance is claimed.
+1. 30 tasks; Wilson intervals are wide and no statistical significance is claimed.
 2. `mock-heuristic` is a deterministic simulated agent, not a language model.
 3. Simulated human approval is rule-based, not real human oversight.
 4. Rule monitor uses public policy constraints; learned monitors and cross-model transfer remain future work.
@@ -72,7 +72,7 @@ These results were produced with **`mock-heuristic (deterministic simulated agen
 
 ```bash
 pip install -e '.[all]'
-recoverbench validate-tasks
+recoverbench validate-tasks 
 python experiments/run_mock_pilot.py
 recoverbench report --experiment mock_pilot_v1
 ```

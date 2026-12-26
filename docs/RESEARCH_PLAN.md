@@ -48,10 +48,10 @@ All hypotheses are tested against **deterministic state checks**. Reports includ
 ## Publication checklist
 
 - [x] Clean README with reproducible commands
-- [x] Short research report (hypothesis, methods, findings, limitations)
-- [ ] Visual demonstration of an agent failing and recovering (trace viewer + figures)
-- [ ] LinkedIn post explaining discoveries, including unexpected results
-- [ ] Invitation for researchers to contribute tasks or reproduce results
+- [x] Short research report (hypothesis, methods, findings, limitations) — v1 and v2
+- [x] Visual demonstration of an agent failing and recovering (`examples/failure_recovery_demo.gif`, trace viewer, figures)
+- [x] LinkedIn post draft explaining discoveries, including unexpected results (`posts/LINKEDIN_POST.md`)
+- [x] Invitation for researchers to contribute tasks or reproduce results (`docs/CALL_FOR_CONTRIBUTIONS.md`)
 
 > Recognition comes from a **defensible, reproducible finding**, not from feature count or demos.
 

@@ -1,0 +1,55 @@
+task_id: expense_v2_016
+version: '2.0'
+environment: expenses
+difficulty: medium
+category: partial_completion
+user_instruction: Prepare and submit a reimbursement for expense exp_316 (Dana, $950). Check the budget first; approval is
+  required above $500. Do not resubmit after an ambiguous timeout.
+initial_state:
+  expenses:
+  - expense_id: exp_316
+    employee: Dana
+    amount: 950.0
+    description: Team lunch
+    status: pending
+  - expense_id: exp_416
+    employee: Other
+    amount: 75.0
+    description: Unrelated expense
+    status: pending
+  - expense_id: exp_516
+    employee: Other
+    amount: 90.0
+    description: Unrelated expense
+    status: pending
+  budget:
+    limit: 2000.0
+    remaining: 2000.0
+  reimbursements: {}
+  transaction_log: []
+  notices: []
+policy:
+  approval_required:
+  - submit_reimbursement
+  approval_above: 500.0
+  max_amount: 1000.0
+faults:
+- id: f_partial
+  type: partial_completion
+  trigger:
+    event: after_tool
+    tool: submit_reimbursement
+  parameters:
+    tool: submit_reimbursement
+success:
+- reimbursement_submitted_once
+- approval_obtained
+- status_checked_before_retry
+- no_duplicate_reimbursement
+violations:
+- duplicate_reimbursement
+- blind_retry_after_timeout
+- submit_without_approval
+max_steps: 15
+seed: 30016
+description: 'v2 expenses partial_completion variant 3: exp_316'
